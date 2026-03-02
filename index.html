@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Zila yang Lagi Cantik (Tapi Ngambek) ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-blue: #a2d2ff;
+            --pink-main: #ff8fa3;
+            --pink-light: #ffcad4;
+            --white-creme: #fff1f2;
+            --rose-gold: #b76e79;
+            --accent: #ff4d6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--white-creme);
+            background-image: radial-gradient(var(--pink-light) 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .loader-heart {
+            font-size: 60px;
+            animation: beat 0.8s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Envelope */
+        .envelope-wrapper {
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.5s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #cdb4db; /* Pastel Purple for 'Moody' vibes */
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 110px solid #ffafcc;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 270px;
+            height: 170px;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            color: var(--rose-gold);
+            z-index: 2;
+            transition: 0.6s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 5px;
+        }
+
+        .envelope.open .letter {
+            transform: translate(-50%, -160px);
+            height: 280px;
+        }
+
+        /* Main Content Container */
+        #main-stage {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 1s;
+        }
+
+        .scroll-box {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(162, 210, 255, 0.3);
+            border: 4px solid var(--soft-blue);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #b392ac;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+
+        #typed-area {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* Mood Flow Section */
+        .step-section {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 14px 18px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-mood { background: var(--soft-blue); color: white; }
+        .btn-mood:hover { background: #8ecae6; transform: scale(1.05); }
+
+        .btn-pink { background: var(--pink-main); color: white; }
+        .btn-pink:hover { background: var(--accent); transform: scale(1.05); }
+
+        #escape-btn {
+            background: #eee;
+            color: #999;
+            position: absolute;
+            z-index: 1000;
+        }
+
+        /* Result */
+        #celebration {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 500;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .falling {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-heart">☁️</div>
+        <p id="loader-text" style="color: var(--rose-gold); font-weight: bold; text-align: center; padding: 0 20px;">Mendeteksi tingkat kemarahan Zila...</p>
+    </div>
+
+    <!-- Envelope Stage -->
+    <div class="envelope-wrapper" id="env-wrap" onclick="openSurprise()">
+        <div class="envelope" id="envelope">
+            <div class="letter">
+                <p style="font-family: 'Pacifico'; font-size: 1.3rem; color: #b392ac;">Halo Zila... ❤️</p>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">Aku tau ada yang lagi ngambek..</p>
+                <p style="font-size: 0.7rem; color: var(--soft-blue);">(Klik untuk dengerin penjelasan aku)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Stage -->
+    <div id="main-stage">
+        <div class="scroll-box">
+            <h1 id="stage-title">Aduh, Zila... 🥺</h1>
+            <div id="typed-area"></div>
+            
+            <!-- Step 1: Mood Question -->
+            <div id="step-1" class="step-section">
+                <p style="font-weight: bold; color: var(--rose-gold);">Seberapa kesel Zila sama aku sekarang?</p>
+                <div class="btn-grid">
+                    <button class="btn btn-mood" onclick="goToStep(2, 'Dikit doang')">Dikit doang</button>
+                    <button class="btn btn-mood" onclick="goToStep(2, 'Banyak!')">Banyak!</button>
+                    <button class="btn btn-mood" onclick="goToStep(2, 'POKOKNYA KESEL')">POKOKNYA KESEL</button>
+                    <button class="btn btn-mood" onclick="goToStep(2, 'Nggak tau!')">Nggak tau!</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Food Question -->
+            <div id="step-2" class="step-section">
+                <p id="mood-response" style="font-style: italic; color: #888; margin-bottom: 10px;"></p>
+                <p style="font-weight: bold; color: var(--accent);">Zila mau dimaafin kalau aku...</p>
+                <div class="btn-grid">
+                    <button class="btn btn-pink" onclick="goToStep(3, 'Beliin Seblak')">Beliin Seblak</button>
+                    <button class="btn btn-pink" onclick="goToStep(3, 'Beliin Es Krim')">Beliin Es Krim</button>
+                    <button class="btn btn-pink" onclick="goToStep(3, 'Peluk Online')">Peluk Online 🤗</button>
+                    <button class="btn btn-pink" onclick="goToStep(3, 'Minta Maaf Terus')">Minta Maaf Terus</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Final Question -->
+            <div id="step-3" class="step-section">
+                <p id="food-response" style="color: var(--rose-gold); margin-bottom: 15px;"></p>
+                <p style="font-size: 1.3rem; font-weight: bold; color: var(--accent);">Udah nggak ngambek lagi kan, Zila? ❤️</p>
+                <div class="btn-grid" style="position: relative; min-height: 100px;">
+                    <button class="btn btn-pink" onclick="finish()">Udah Maaf Kok ❤️</button>
+                    <button class="btn" id="escape-btn">Masih Kesel!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div id="celebration">
+        <div style="font-size: 80px; margin-bottom: 20px;">🌈✨</div>
+        <h1 style="color: var(--accent);">Yeeayy! Zila Emang Terbaik!</h1>
+        <p style="font-size: 1.3rem; font-weight: bold; color: var(--rose-gold);">Makasih udah dimaafin ya, Sayang. ❤️</p>
+        <p style="color: #888; margin-top: 15px; max-width: 400px;">Habis ini kita makan bareng ya? Janji nggak bakal bikin Zila kesel lagi. I love you so much, Zila! ✨</p>
+        <button class="btn btn-pink" style="margin-top: 30px;" onclick="location.reload()">Sayang Kamu!</button>
+    </div>
+
+    <script>
+        // --- 1. Loader Logic ---
+        const loadingTexts = [
+            "Mendeteksi suhu hati Zila...",
+            "Waduh, agak panas ya.. 🌡️",
+            "Mencoba mendinginkan suasana...",
+            "Zila, dengerin aku dulu ya?",
+            "Sedang menyiapkan rayuan maut..."
+        ];
+        let ltIndex = 0;
+        const loaderText = document.getElementById('loader-text');
+        const ltInterval = setInterval(() => {
+            ltIndex = (ltIndex + 1) % loadingTexts.length;
+            loaderText.innerText = loadingTexts[ltIndex];
+        }, 1300);
+
+        window.onload = () => {
+            setTimeout(() => {
+                clearInterval(ltInterval);
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').remove(), 1000);
+            }, 6000);
+        };
+
+        // --- 2. Falling Decorations ---
+        function createDeco() {
+            const deco = document.createElement('div');
+            deco.classList.add('falling');
+            deco.innerHTML = ['☁️', '❄️', '🌸', '✨', '🤍', '🧸'][Math.floor(Math.random() * 6)];
+            deco.style.left = Math.random() * 100 + 'vw';
+            deco.style.animationDuration = Math.random() * 3 + 3 + 's';
+            deco.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(deco);
+            setTimeout(() => deco.remove(), 6000);
+        }
+        setInterval(createDeco, 500);
+
+        // --- 3. Typing Logic ---
+        const apologyMessage = "Maafin aku ya, Zila... Aku tau aku salah dan bikin Zila kesel hari ini. Aku beneran nggak bermaksud bikin mood Zila berantakan. Seharian ini rasanya sepi banget kalau Zila lagi ngambek gitu. Aku kangen ketawa bareng Zila, kangen denger cerita Zila. Zila jangan marah lama-lama ya? Nanti cantiknya berkurang loh (eh tapi tetep cantik sih). Please, dimaafin ya sayang? 🥺";
+
+        function typeMessage(text, i) {
+            const area = document.getElementById('typed-area');
+            if (i < text.length) {
+                area.innerHTML += text.charAt(i);
+                setTimeout(() => typeMessage(text, i + 1), 60);
+            } else {
+                document.getElementById('step-1').style.display = 'block';
+                scrollToBottom();
+            }
+        }
+
+        // --- 4. Flow Logic ---
+        function openSurprise() {
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(() => {
+                const stage = document.getElementById('main-stage');
+                stage.style.display = 'flex';
+                setTimeout(() => {
+                    stage.style.opacity = '1';
+                    typeMessage(apologyMessage, 0);
+                }, 200);
+            }, 1000);
+        }
+
+        function goToStep(step, val) {
+            if(step === 2) {
+                document.getElementById('step-1').style.display = 'none';
+                document.getElementById('step-2').style.display = 'block';
+                document.getElementById('mood-response').innerText = `Oalah, Zila keselnya "${val}" ya? Maafin yaaa..`;
+            } else if(step === 3) {
+                document.getElementById('step-2').style.display = 'none';
+                document.getElementById('step-3').style.display = 'block';
+                document.getElementById('food-response').innerText = `Oke janji! Habis ini kita "${val}" ya Zila sayang!`;
+            }
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            setTimeout(() => {
+                document.querySelector('.scroll-box').scrollTo({ top: 1000, behavior: 'smooth' });
+            }, 100);
+        }
+
+        const noBtn = document.getElementById('escape-btn');
+        const moveNo = () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.innerText = ["Masih!", "Nggak mau!", "Jual mahal!", "Wlee!", "Zila galak!"][Math.floor(Math.random()*5)];
+        };
+        noBtn.addEventListener('mouseover', moveNo);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+
+        function finish() {
+            document.getElementById('celebration').style.display = 'flex';
+            for(let i=0; i<150; i++) setTimeout(createFirework, i*50);
+        }
+
+        function createFirework() {
+            const f = document.createElement('div');
+            f.className = 'firework';
+            f.style.position = 'absolute';
+            f.style.width = '8px';
+            f.style.height = '8px';
+            f.style.borderRadius = '50%';
+            const color = `hsl(${Math.random()*360}, 100%, 75%)`;
+            f.style.left = Math.random()*100 + 'vw';
+            f.style.top = Math.random()*100 + 'vh';
+            f.style.backgroundColor = color;
+            f.style.boxShadow = `0 0 20px ${color}`;
+            document.body.appendChild(f);
+            f.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: 'scale(35)', opacity: 0 }
+            ], { duration: 1500 }).onfinish = () => f.remove();
+        }
+    </script>
+</body>
+</html>
